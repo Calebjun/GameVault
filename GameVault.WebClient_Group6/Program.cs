@@ -1,10 +1,23 @@
+using GameVault.WebClient.Services;
+
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllersWithViews();
 
-// TODO (Teammate 3): AddHttpClient("GameVaultApi", c => c.BaseAddress = new Uri(builder.Configuration["ApiBaseUrl"]!));
-// TODO (Teammate 3): AddDistributedMemoryCache(), AddSession(...), AddHttpContextAccessor()
-// TODO (Teammate 3): AddScoped<IGameVaultApiService, GameVaultApiService>()
+// Session stores the JWT, email and role after login (server-side, keyed by a cookie).
+builder.Services.AddHttpContextAccessor();
+builder.Services.AddDistributedMemoryCache();
+builder.Services.AddSession(options =>
+{
+    options.IdleTimeout = TimeSpan.FromMinutes(60);
+    options.Cookie.HttpOnly = true;
+    options.Cookie.IsEssential = true;
+});
+
+// TODO: AddHttpClient("GameVaultApi", c => c.BaseAddress = new Uri(builder.Configuration["ApiBaseUrl"]!));
+// TODO: replace the fake with the real service:
+//   builder.Services.AddScoped<IGameVaultApiService, GameVaultApiService>();
+builder.Services.AddSingleton<IGameVaultApiService, FakeGameVaultApiService>();
 
 var app = builder.Build();
 
@@ -18,7 +31,7 @@ app.UseHttpsRedirection();
 app.UseStaticFiles();
 app.UseRouting();
 
-// TODO (Teammate 3): app.UseSession();
+app.UseSession();
 app.UseAuthorization();
 
 app.MapControllerRoute(

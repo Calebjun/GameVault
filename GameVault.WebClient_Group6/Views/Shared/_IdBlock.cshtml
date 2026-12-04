@@ -1,0 +1,22 @@
+﻿@* Requirement 1: Identification block on every page. Names come from appsettings.json "Identification". *@
+@inject Microsoft.Extensions.Configuration.IConfiguration Config
+@{
+    var members = Config.GetSection("Identification:Members").GetChildren().ToList();
+}
+<div class="card border-primary shadow-sm mb-3">
+    <div class="card-body py-2 small">
+        <div class="row">
+            <div class="col-md-6">
+                <div><strong>Assignment No.:</strong> 2 &amp; 3 &nbsp;nbsp; <strong>Course Code:</strong> PROG30000</div>
+                <div><strong>Instructor's Name:</strong> Mahboob Ali</div>
+                <div><strong>Topic:</strong> GameVault - Secured Video Game Library System</div>
+            </div>
+            <div class="col-md-6">
+                @foreach (var m in members)
+                {
+                    <div><strong>Name:</strong> @m["Name"] &nbsp;&nbsp; <strong>Student Number:</strong> @m["StudentNumber"]</div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
