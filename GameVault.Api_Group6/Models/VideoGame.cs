@@ -28,7 +28,7 @@ public class VideoGame
     public int ReleaseYear { get; set; }
     
     [Range(0, 500)]
-    public int Price { get; set; }
+    public decimal Price { get; set; }
     
     [ForeignKey(nameof(GameStudio))]
     public int GameStudioId { get; set; }
