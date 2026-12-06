@@ -1,3 +1,6 @@
+// Author: Alison
+// Purpose: AppDbContext for GameVault application, managing database access and entity sets.
+
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 using GameVault.Api.Models;
