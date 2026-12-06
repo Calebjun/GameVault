@@ -1,6 +1,16 @@
+using GameVault.Api.Data;
+using GameVault.Api.Models;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
+
 var builder = WebApplication.CreateBuilder(args);
 
-// TODO (Teammate 1): AddDbContext<AppDbContext>(UseSqlite(...)) with GameVaultDB_Group6.db
+// Alison - Register DBContext and identity services
+builder.Services.AddDbContext<AppDbContext>(options =>
+    options.UseSqlite(builder.Configuration.GetConnectionString("DefaultConnection")));
+builder.Services.AddIdentity<AppUser, IdentityRole>()
+    .AddEntityFrameworkStores<AppDbContext>();
+
 // TODO (Teammate 2): AddIdentity<AppUser, IdentityRole>().AddEntityFrameworkStores<AppDbContext>()
 // TODO (Teammate 2): AddAuthentication(JwtBearerDefaults.AuthenticationScheme).AddJwtBearer(...)
 // TODO (Teammate 1): AddScoped<IStudioRepository, StudioRepository>() and the other two repositories
@@ -13,7 +23,11 @@ builder.Services.AddSwaggerGen();
 
 var app = builder.Build();
 
-// TODO (Teammate 1): Migrate() the database, then await GameDataSeeder.SeedAsync(db);
+// Alison - Seed the database
+using (var scope = app.Services.CreateScope()) { 
+    var db = scope.ServiceProvider.GetRequiredService<AppDbContext>(); 
+    await GameDataSeeder.SeedAsync(db);
+}
 
 if (app.Environment.IsDevelopment())
 {
