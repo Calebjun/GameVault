@@ -1,5 +1,5 @@
 // Author: Utsah
-// Purpose: Data transfer objects for authentication: RegisterDto, LoginDto, and AuthResponseDto (JWT and user info returned on login).
+// Purpose: Handles user registration (Identity + role assignment) and login
 
 using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
