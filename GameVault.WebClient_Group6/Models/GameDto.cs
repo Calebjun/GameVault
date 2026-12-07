@@ -17,7 +17,8 @@ public class GameDto
     public string Genre { get; set; } = string.Empty;
 
     [Range(1970, 2026)]
-    public decimal ReleaseYear { get; set; } = 2024;
+    // layan fix ReleaseYear decimal to int (the API uses int)
+    public int ReleaseYear { get; set; } = 2024;
 
     [Range(0, 500)]
     [Display(Name ="Price ($)")]

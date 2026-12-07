@@ -12,7 +12,8 @@ public class StudioDto
     public int Id { get; set; }
 
     [Required, StringLength(100)]
-    public string name { get; set; } = string.Empty;
+    // layan fix the name to Name
+    public string Name { get; set; } = string.Empty;
 
     [Required, StringLength(60)]
     public string Country { get; set; } = string.Empty;
