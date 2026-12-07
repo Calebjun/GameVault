@@ -80,7 +80,7 @@ public class StudiosControllerTests
         _api.Verify(a => a.UpdateStudioAsync(4, It.IsAny<StudioDto>()), Times.Once);
     }
 
-    // Delete works -> back to the list with a success message
+    // Delete works , back to the list with a success message
     [Fact]
     public async Task Delete_Success_RedirectsToIndex()
     {
