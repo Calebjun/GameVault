@@ -47,13 +47,15 @@ public class ReviewRepository : IReviewRepository
     }
     
     /// <inheritdoc />
-    public async Task DeleteReviewAsync(int id)
+    public async Task<bool> DeleteReviewAsync(int id)
     {
         var review = await GetReviewByIdAsync(id);
-        if (review != null)
+        if (review == null)
         {
-            _dbContext.GameReviews.Remove(review);
-            await _dbContext.SaveChangesAsync();
+            return false;
         }
+        _dbContext.GameReviews.Remove(review);
+        await _dbContext.SaveChangesAsync();
+        return true;
     }
 }

@@ -34,8 +34,8 @@ public interface IStudioRepository
     /// Deletes a game studio from the repository by its ID. This operation will also cascade delete any associated video games.
     /// </summary>
     /// <param name="id">The ID of the game studio to delete.</param>
-    /// <returns>A task representing the asynchronous operation.</returns>
-    Task DeleteStudioAsync(int id);
+    /// <returns>True if the game studio was deleted; otherwise, false.</returns>
+    Task<bool> DeleteStudioAsync(int id);
     
     /// <summary>
     /// Updates an existing game studio in the repository.

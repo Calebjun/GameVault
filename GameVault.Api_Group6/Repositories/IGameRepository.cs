@@ -48,6 +48,6 @@ public interface IGameRepository
     /// Deletes a video game from the repository by its id. This operation will also cascade delete any associated reviews.
     /// </summary>
     /// <param name="id">The id of the video game to delete.</param>
-    /// <returns>A task representing the asynchronous operation.</returns>
-    Task DeleteGameAsync(int id);
+    /// <returns>True if the video game was deleted; false if it does not exist.</returns>
+    Task<bool> DeleteGameAsync(int id);
 }

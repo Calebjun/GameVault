@@ -35,8 +35,8 @@ public interface IReviewRepository
     /// Deletes a review from the repository by its ID.
     /// </summary>
     /// <param name="id">The ID of the review to delete.</param>
-    /// <returns>A task representing the asynchronous operation.</returns>
-    Task DeleteReviewAsync(int id);
+    /// <returns>True if the review was deleted; false if it does not exist.</returns>
+    Task<bool> DeleteReviewAsync(int id);
     
     
     

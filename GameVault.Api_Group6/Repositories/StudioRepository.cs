@@ -60,13 +60,15 @@ public class StudioRepository : IStudioRepository
     }
     
     /// <inheritdoc />
-    public async Task DeleteStudioAsync(int id)
+    public async Task<bool> DeleteStudioAsync(int id)
     {
         var studio = await GetStudioByIdAsync(id);
-        if (studio != null)
+        if (studio == null)
         {
-            _dbContext.GameStudios.Remove(studio);
-            await _dbContext.SaveChangesAsync();
+            return false;
         }
+        _dbContext.GameStudios.Remove(studio);
+        await _dbContext.SaveChangesAsync();
+        return true;
     }
 }

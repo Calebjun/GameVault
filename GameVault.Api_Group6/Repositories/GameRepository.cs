@@ -75,13 +75,15 @@ public class GameRepository: IGameRepository
     }
 
     /// <inheritdoc />
-        public async Task DeleteGameAsync(int id)
+        public async Task<bool> DeleteGameAsync(int id)
     {
         var game = await GetGameByIdAsync(id);
-        if (game != null)
+        if (game == null)
         {
-            _dbContext.VideoGames.Remove(game);
-            await _dbContext.SaveChangesAsync();
+            return false;
         }
+        _dbContext.VideoGames.Remove(game);
+        await _dbContext.SaveChangesAsync();
+        return true;
     }
 }

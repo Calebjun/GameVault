@@ -1,6 +1,8 @@
 // Author: Utsah
 // Purpose: REST endpoints for community reviews.
 // using GameVault.Api.Models;
+
+using GameVault.Api.Models;
 using GameVault.Api.Repositories;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -33,7 +35,7 @@ namespace GameVault.Api.Controllers
         [ProducesResponseType(StatusCodes.Status401Unauthorized)]
         public async Task<ActionResult<IEnumerable<GameReview>>> GetByGame(int gameId)
         {
-            return Ok(await _reviews.GetByGameIdAsync(gameId));
+            return Ok(await _reviews.GetReviewsByGameAsync(gameId));
         }
 
         /// <summary>Submits a new review (Gamer or Admin).</summary>
@@ -46,7 +48,7 @@ namespace GameVault.Api.Controllers
         [ProducesResponseType(StatusCodes.Status401Unauthorized)]
         public async Task<ActionResult<GameReview>> Create([FromBody] GameReview review)
         {
-            if (!await _games.ExistsAsync(review.VideoGameId))
+            if (await _games.GetGameByIdAsync(review.VideoGameId) == null)
             {
                 return BadRequest(new { message = $"Game {review.VideoGameId} does not exist." });
             }
@@ -55,7 +57,7 @@ namespace GameVault.Api.Controllers
             review.Id = 0;
             review.CreatedAt = DateTime.UtcNow;
 
-            var created = await _reviews.AddAsync(review);
+            var created = await _reviews.AddReviewAsync(review);
             return CreatedAtAction(nameof(GetByGame), new { gameId = created.VideoGameId }, created);
         }
 
@@ -73,7 +75,7 @@ namespace GameVault.Api.Controllers
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         public async Task<IActionResult> Delete(int id)
         {
-            var deleted = await _reviews.DeleteAsync(id);
+            var deleted = await _reviews.DeleteReviewAsync(id);
             if (!deleted) return NotFound();
 
             return NoContent();
