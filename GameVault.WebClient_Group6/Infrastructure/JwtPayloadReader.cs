@@ -9,7 +9,7 @@ namespace GameVault.WebClient.Infrastructure;
 /// Does not verify the signature. The API does that on every request
 /// so the client only needs the values for the display
 /// </summary>
-// layan fix the class name JwtPayloaderReader to JwtPayloadReader
+// Fix: renamed class JwtPayloaderReader to JwtPayloadReader
 public static class JwtPayloadReader
 {
     public static readonly string[] EmailKeys = { "email", ClaimTypes.Email };

@@ -1,6 +1,6 @@
 ﻿// Author: Layan Khalaf
 // Purpose: Result of one call to the GameVault Web API
-// layan fix: removed the stray "qa" typo from the Purpose comment
+// Fix: removed the stray "qa" typo from the Purpose comment
 
 using System.Net;
 

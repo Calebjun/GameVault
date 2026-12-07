@@ -12,7 +12,7 @@ public class StudioDto
     public int Id { get; set; }
 
     [Required, StringLength(100)]
-    // layan fix the name to Name
+    // Fix: renamed name to Name
     public string Name { get; set; } = string.Empty;
 
     [Required, StringLength(60)]

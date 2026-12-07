@@ -2,7 +2,7 @@
 // Purpose: Small fakes shared by the unit tests (requirement 10):
 //          an in-memory Session, a TempData provider, and a helper that gives a
 //          controller a working HttpContext (Session + TempData) without running the web app.
-// layan: new file for requirement 10 - every test file uses these helpers
+// New file for requirement 10 - every test file uses these helpers
 
 using System.Text;
 using System.Text.Json;
@@ -18,7 +18,7 @@ namespace GameVault.Tests.Helpers;
 /// </summary>
 public class FakeSession : ISession
 {
-    // layan: the "session" data is just a Dictionary in memory
+    // The "session" data is just a Dictionary in memory
     private readonly Dictionary<string, byte[]> _store = new();
 
     public bool IsAvailable => true;
@@ -37,7 +37,7 @@ public class FakeSession : ISession
 /// <summary>TempData provider that keeps nothing between requests (enough for unit tests).</summary>
 public class FakeTempDataProvider : ITempDataProvider
 {
-    // layan: returns an empty dictionary so TempData["Error"] / TempData["Success"] work in tests
+    // Returns an empty dictionary so TempData["Error"] / TempData["Success"] work in tests
     public IDictionary<string, object> LoadTempData(HttpContext context) => new Dictionary<string, object>();
     public void SaveTempData(HttpContext context, IDictionary<string, object> values) { }
 }
@@ -51,7 +51,7 @@ public static class TestHelper
     public static T WithContext<T>(this T controller, string method = "GET", string path = "/")
         where T : Controller
     {
-        // layan: fake request (GET or POST) with our fake Session
+        // Fake request (GET or POST) with our fake Session
         var httpContext = new DefaultHttpContext { Session = new FakeSession() };
         httpContext.Request.Method = method;
         httpContext.Request.Path = path;
@@ -67,7 +67,7 @@ public static class TestHelper
     /// </summary>
     public static string FakeJwt(object payload)
     {
-        // layan: Base64Url = Base64 without "=" and with - and _ instead of + and /
+        // Base64Url = Base64 without "=" and with - and _ instead of + and /
         static string B64Url(string text) =>
             Convert.ToBase64String(Encoding.UTF8.GetBytes(text))
                 .TrimEnd('=').Replace('+', '-').Replace('/', '_');
