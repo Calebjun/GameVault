@@ -26,8 +26,6 @@
 
   <ItemGroup>
     <ProjectReference Include="..\GameVault.Api_Group6\GameVault.Api_Group6.csproj" />
-    <!-- Reference the MVC client so the tests can use its controllers and GameVaultApiService (requirement 10) -->
-    <ProjectReference Include="..\GameVault.WebClient_Group6\GameVault.WebClient_Group6.csproj" />
   </ItemGroup>
 
 </Project>
