@@ -2,7 +2,7 @@ using System.Reflection;
 using System.Text;
 using GameVault.Api.Data;
 using GameVault.Api.Models;
-using GameVault.Tests.Repositories;
+using GameVault.Api.Repositories;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Components.Web;
 using Microsoft.AspNetCore.Identity;
