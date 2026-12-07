@@ -3,7 +3,7 @@
 
 using GameVault.Api.Models;
 
-namespace GameVault.Tests.Repositories;
+namespace GameVault.Api.Repositories;
 
 /// <summary>
 /// Defines the contract for a repository that manages GameStudio entities in the GameVault application.

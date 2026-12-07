@@ -5,7 +5,7 @@ using GameVault.Api.Data;
 using GameVault.Api.Models;
 using Microsoft.EntityFrameworkCore;
 
-namespace GameVault.Tests.Repositories;
+namespace GameVault.Api.Repositories;
 
 /// <summary>
 /// Repository for managing game studio entities in the GameVault application.

@@ -3,7 +3,7 @@
 
 using GameVault.Api.Models;
 
-namespace GameVault.Tests.Repositories;
+namespace GameVault.Api.Repositories;
 
 /// <summary>
 /// Defines the contract for a repository that manages video game data in the GameVault application.
