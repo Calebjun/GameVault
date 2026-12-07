@@ -1,10 +1,15 @@
+// Author: Alison
+// Purpose: Repository for managing GameStudio entities in GameVault application.
+
 using GameVault.Api.Data;
 using GameVault.Api.Models;
-using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.EntityFrameworkCore;
 
 namespace GameVault.Tests.Repositories;
 
+/// <summary>
+/// Repository for managing game studio entities in the GameVault application.
+/// </summary>
 public class StudioRepository : IStudioRepository
 {
     private readonly AppDbContext _dbContext;
@@ -13,25 +18,26 @@ public class StudioRepository : IStudioRepository
     {
         _dbContext = dbContext;
     }
-
+    
+    /// <inheritdoc />
     public async Task<IReadOnlyList<GameStudio>> GetAllStudiosAsync()
     {
         var studios = await _dbContext.GameStudios
             .Include(studio => studio.Games)
             .ToListAsync();
-        
         return studios;
     }
     
+    /// <inheritdoc />
     public async Task<GameStudio?> GetStudioByIdAsync(int id)
     {
         var studio = await _dbContext.GameStudios
             .Include(studio => studio.Games)
             .FirstOrDefaultAsync(studio => studio.Id == id);
-        
         return studio;
     }
     
+    /// <inheritdoc />
     public async Task<GameStudio> AddStudioAsync(GameStudio studio)
     {
         _dbContext.GameStudios.Add(studio);
@@ -39,6 +45,7 @@ public class StudioRepository : IStudioRepository
         return studio;
     }
     
+    /// <inheritdoc />
     public async Task<GameStudio?> UpdateStudioAsync(GameStudio updatedStudio)
     {
         var existingStudio = await GetStudioByIdAsync(updatedStudio.Id);
@@ -51,7 +58,8 @@ public class StudioRepository : IStudioRepository
         }
         return existingStudio;
     }
-
+    
+    /// <inheritdoc />
     public async Task DeleteStudioAsync(int id)
     {
         var studio = await GetStudioByIdAsync(id);

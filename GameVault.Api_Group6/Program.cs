@@ -2,6 +2,7 @@ using System.Reflection;
 using System.Text;
 using GameVault.Api.Data;
 using GameVault.Api.Models;
+using GameVault.Tests.Repositories;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Components.Web;
 using Microsoft.AspNetCore.Identity;
@@ -46,7 +47,10 @@ builder.Services
 
 builder.Services.AddAuthentication();
 
-// TODO (Teammate 1): AddScoped<IStudioRepository, StudioRepository>() and the other two repositories
+// Alison - Register repositories for dependency injection
+builder.Services.AddScoped<IStudioRepository, StudioRepository>();
+builder.Services.AddScoped<IGameRepository, GameRepository>();
+builder.Services.AddScoped<IReviewRepository, ReviewRepository>();
 
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
