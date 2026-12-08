@@ -34,7 +34,7 @@ public class StudioRepositoryTests
         var studio = new GameStudio { Name = "Team Cherry", Country = "Australia", FoundedYear = 2014 };
 
         // Act
-        var created = await repository.AddAsync(studio);
+        var created = await repository.AddStudioAsync(studio);
 
         // Assert
         Assert.True(created.Id > 0);
@@ -49,7 +49,7 @@ public class StudioRepositoryTests
         var repository = new StudioRepository(context);
 
         // Act
-        var studio = await repository.GetByIdWithDetailsAsync(1);   // CD Projekt Red
+        var studio = await repository.GetStudioByIdAsync(1);   // CD Projekt Red
 
         // Assert
         Assert.NotNull(studio);
@@ -65,7 +65,7 @@ public class StudioRepositoryTests
         var repository = new StudioRepository(context);
 
         // Act
-        var studio = await repository.GetByIdWithDetailsAsync(999);
+        var studio = await repository.GetStudioByIdAsync(999);
 
         // Assert
         Assert.Null(studio);
@@ -79,7 +79,7 @@ public class StudioRepositoryTests
         var repository = new StudioRepository(context);
 
         // Act
-        var deleted = await repository.DeleteAsync(5);   // Nintendo EPD
+        var deleted = await repository.DeleteStudioAsync(5);   // Nintendo EPD
 
         // Assert
         Assert.True(deleted);
@@ -95,7 +95,7 @@ public class StudioRepositoryTests
         var repository = new StudioRepository(context);
 
         // Act
-        var deleted = await repository.DeleteAsync(999);
+        var deleted = await repository.DeleteStudioAsync(999);
 
         // Assert
         Assert.False(deleted);

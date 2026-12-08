@@ -35,7 +35,7 @@ public class GamesControllerTests
     public async Task GetAll_Returns200Ok_WithAllGames()
     {
         // Arrange
-        _games.Setup(r => r.GetAllAsync()).ReturnsAsync(new List<VideoGame> { SampleGame(1), SampleGame(2) });
+        _games.Setup(r => r.GetAllGamesAsync()).ReturnsAsync(new List<VideoGame> { SampleGame(1), SampleGame(2) });
         var controller = CreateController();
 
         // Act
@@ -51,7 +51,7 @@ public class GamesControllerTests
     public async Task GetById_ExistingGame_Returns200Ok_WithStudioName()
     {
         // Arrange
-        _games.Setup(r => r.GetByIdWithDetailsAsync(7)).ReturnsAsync(SampleGame());
+        _games.Setup(r => r.GetGameByIdAsync(7)).ReturnsAsync(SampleGame());
         var controller = CreateController();
 
         // Act
@@ -68,7 +68,7 @@ public class GamesControllerTests
     public async Task GetById_UnknownGame_Returns404NotFound()
     {
         // Arrange
-        _games.Setup(r => r.GetByIdWithDetailsAsync(999)).ReturnsAsync((VideoGame?)null);
+        _games.Setup(r => r.GetGameByIdAsync(999)).ReturnsAsync((VideoGame?)null);
         var controller = CreateController();
 
         // Act
@@ -83,8 +83,8 @@ public class GamesControllerTests
     {
         // Arrange
         var newGame = SampleGame(0);
-        _studios.Setup(r => r.ExistsAsync(4)).ReturnsAsync(true);
-        _games.Setup(r => r.AddAsync(newGame)).ReturnsAsync(() => { newGame.Id = 9; return newGame; });
+        _studios.Setup(r => r.GetStudioByIdAsync(4)).ReturnsAsync(SampleGame().GameStudio);
+        _games.Setup(r => r.AddGameAsync(newGame)).ReturnsAsync(() => { newGame.Id = 9; return newGame; });
         var controller = CreateController();
 
         // Act
@@ -101,7 +101,7 @@ public class GamesControllerTests
     public async Task Create_UnknownStudio_Returns400BadRequest_AndDoesNotSave()
     {
         // Arrange
-        _studios.Setup(r => r.ExistsAsync(It.IsAny<int>())).ReturnsAsync(false);
+        _studios.Setup(r => r.GetStudioByIdAsync(It.IsAny<int>())).ReturnsAsync((GameStudio?)null);
         var controller = CreateController();
 
         // Act
@@ -109,15 +109,15 @@ public class GamesControllerTests
 
         // Assert
         Assert.IsType<BadRequestObjectResult>(result.Result);
-        _games.Verify(r => r.AddAsync(It.IsAny<VideoGame>()), Times.Never);
+        _games.Verify(r => r.AddGameAsync(It.IsAny<VideoGame>()), Times.Never);
     }
 
     [Fact]
     public async Task Update_ValidGame_Returns204NoContent()
     {
         // Arrange
-        _studios.Setup(r => r.ExistsAsync(4)).ReturnsAsync(true);
-        _games.Setup(r => r.UpdateAsync(It.IsAny<VideoGame>())).ReturnsAsync(true);
+        _studios.Setup(r => r.GetStudioByIdAsync(4)).ReturnsAsync(SampleGame().GameStudio);
+        _games.Setup(r => r.UpdateGameAsync(It.IsAny<VideoGame>())).ReturnsAsync((VideoGame g) => g);
         var controller = CreateController();
 
         // Act
@@ -138,14 +138,14 @@ public class GamesControllerTests
 
         // Assert
         Assert.IsType<BadRequestObjectResult>(result);
-        _games.Verify(r => r.UpdateAsync(It.IsAny<VideoGame>()), Times.Never);
+        _games.Verify(r => r.UpdateGameAsync(It.IsAny<VideoGame>()), Times.Never);
     }
 
     [Fact]
     public async Task Delete_ExistingGame_Returns204NoContent()
     {
         // Arrange
-        _games.Setup(r => r.DeleteAsync(7)).ReturnsAsync(true);
+        _games.Setup(r => r.DeleteGameAsync(7)).ReturnsAsync(true);
         var controller = CreateController();
 
         // Act
@@ -159,7 +159,7 @@ public class GamesControllerTests
     public async Task Delete_UnknownGame_Returns404NotFound()
     {
         // Arrange
-        _games.Setup(r => r.DeleteAsync(999)).ReturnsAsync(false);
+        _games.Setup(r => r.DeleteGameAsync(999)).ReturnsAsync(false);
         var controller = CreateController();
 
         // Act

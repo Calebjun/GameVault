@@ -38,7 +38,7 @@ public class GameRepositoryTests
         };
 
         // Act
-        var created = await repository.AddAsync(newGame);
+        var created = await repository.AddGameAsync(newGame);
 
         // Assert
         Assert.True(created.Id > 0);
@@ -54,7 +54,7 @@ public class GameRepositoryTests
         var repository = new GameRepository(context);
 
         // Act
-        var game = await repository.GetByIdWithDetailsAsync(3);   // Elden Ring
+        var game = await repository.GetGameByIdAsync(3);   // Elden Ring
 
         // Assert
         Assert.NotNull(game);
@@ -72,7 +72,7 @@ public class GameRepositoryTests
         var repository = new GameRepository(context);
 
         // Act
-        var game = await repository.GetByIdWithDetailsAsync(999);
+        var game = await repository.GetGameByIdAsync(999);
 
         // Assert
         Assert.Null(game);
@@ -86,7 +86,7 @@ public class GameRepositoryTests
         var repository = new GameRepository(context);
 
         // Act
-        var games = await repository.GetByGenreAsync("Roguelike");
+        var games = await repository.GetGamesByGenreAsync("Roguelike");
 
         // Assert
         var game = Assert.Single(games);
@@ -101,7 +101,7 @@ public class GameRepositoryTests
         var repository = new GameRepository(context);
 
         // Act
-        var games = await repository.GetByGenreAsync("Sports");
+        var games = await repository.GetGamesByGenreAsync("Sports");
 
         // Assert
         Assert.Empty(games);
@@ -115,7 +115,7 @@ public class GameRepositoryTests
         var repository = new GameRepository(context);
 
         // Act
-        var deleted = await repository.DeleteAsync(7);   // Hades
+        var deleted = await repository.DeleteGameAsync(7);   // Hades
 
         // Assert
         Assert.True(deleted);
@@ -131,7 +131,7 @@ public class GameRepositoryTests
         var repository = new GameRepository(context);
 
         // Act
-        var deleted = await repository.DeleteAsync(999);
+        var deleted = await repository.DeleteGameAsync(999);
 
         // Assert
         Assert.False(deleted);
