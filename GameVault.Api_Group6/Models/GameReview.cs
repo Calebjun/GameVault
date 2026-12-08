@@ -31,5 +31,6 @@ public class GameReview
     [ForeignKey(nameof(VideoGame))]
     public int VideoGameId { get; set; }
     
-    public VideoGame VideoGame { get; set; }
+    // Fix: nullable so [ApiController] does not require a whole VideoGame object in POST /api/reviews (was a 400 error)
+    public VideoGame? VideoGame { get; set; }
 }

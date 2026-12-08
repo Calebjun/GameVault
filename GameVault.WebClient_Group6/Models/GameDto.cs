@@ -34,4 +34,8 @@ public class GameDto
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public StudioDto? GameStudio { get; set; }
+
+    // Fix: GET /api/games/{id} sends the studio as "studioName" (not a GameStudio object), so the Details page showed "Unknown"
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? StudioName { get; set; }
 }

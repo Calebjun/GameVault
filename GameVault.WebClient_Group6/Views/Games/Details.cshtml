@@ -31,7 +31,8 @@
 
                     <dt class="col-5">Studio</dt>
                     <dd class="col-7">
-                        @(studio?.Name ?? "Unknown")
+                        @* Fix: fall back to StudioName, which is what the details endpoint sends *@
+                        @(studio?.Name ?? game.StudioName ?? "Unknown")
                         @if (studio is not null)
                         {
                             <div class="small text-muted">@studio.Country, founded @studio.FoundedYear</div>

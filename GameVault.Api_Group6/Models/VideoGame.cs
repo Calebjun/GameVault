@@ -33,7 +33,8 @@ public class VideoGame
     [ForeignKey(nameof(GameStudio))]
     public int GameStudioId { get; set; }
 
-    public GameStudio GameStudio { get; set; }
+    // Fix: nullable so [ApiController] does not require a whole GameStudio object in POST/PUT /api/games (was a 400 error)
+    public GameStudio? GameStudio { get; set; }
     
     [JsonIgnore]
     public ICollection<GameReview> Reviews { get; set; } = new List<GameReview>();
