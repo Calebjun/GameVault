@@ -1,4 +1,6 @@
-namespace GameVault.Api.DTOs
+//Author:Utsah 
+//Purpose:Returns a game together wiht its studio and reviews.
+ namespace GameVault.Api.DTOs
 {
     /// <summary>
     /// A game with its studio name and reviews. Needed because VideoGame.Reviews is [JsonIgnore].

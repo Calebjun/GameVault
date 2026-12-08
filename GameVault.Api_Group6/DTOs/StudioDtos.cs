@@ -1,3 +1,6 @@
+//Author: Utsah
+//Purpose: Returns a studio together with its games.
+
 namespace GameVault.Api.DTOs
 {
     /// <summary>
