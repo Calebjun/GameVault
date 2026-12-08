@@ -48,7 +48,15 @@ public class ReviewsControllerTests
     {
         // Arrange
         var review = SampleReview();
-        _games.Setup(r => r.GetGameByIdAsync(7)).ReturnsAsync(SampleReview().VideoGame);
+        _games.Setup(r => r.GetGameByIdAsync(7)).ReturnsAsync(new VideoGame
+        {
+            Id = 7,
+            Title = "Hades",
+            Genre = "Roguelike",
+            ReleaseYear = 2020,
+            Price = 24.99m,
+            GameStudioId = 4
+        });
         _reviews.Setup(r => r.AddReviewAsync(review)).ReturnsAsync(() => { review.Id = 9; return review; });
         var controller = CreateController();
 
