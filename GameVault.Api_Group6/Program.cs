@@ -55,7 +55,7 @@ builder.Services.AddScoped<IReviewRepository, ReviewRepository>();
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 
-// Utsah- Swagger with XML comments and a bearer " Authorizre" button
+// Utsah- Swagger with XML comments and a bearer " Authorize" button
 builder.Services.AddSwaggerGen(options =>
 {
     options.SwaggerDoc("v1", new Microsoft.OpenApi.Models.OpenApiInfo

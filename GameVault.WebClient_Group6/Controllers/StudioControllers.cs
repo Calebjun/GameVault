@@ -1,4 +1,5 @@
 ﻿using System.Net;
+using GameVault.WebClient.Infrastructure;
 using GameVault.WebClient.Models;
 using GameVault.WebClient.Services;
 using Microsoft.AspNetCore.Mvc;
@@ -29,7 +30,15 @@ public class StudiosController : GameVaultControllerBase
 
     /// <summary>Shows the Create form.</summary>
     [HttpGet]
-    public IActionResult Create() => View(new StudioDto());
+    public IActionResult Create()
+    {
+        if (BlockNonAdmin() is { } blocked)
+        {
+            return blocked;
+        }
+
+        return View(new StudioDto());
+    }
 
     /// <summary>Posts to POST /api/studios (Admin).</summary>
     [HttpPost]
@@ -61,6 +70,11 @@ public class StudiosController : GameVaultControllerBase
     [HttpGet]
     public async Task<IActionResult> Edit(int id)
     {
+        if (BlockNonAdmin() is { } blocked)
+        {
+            return blocked;
+        }
+
         var result = await _api.GetStudioAsync(id);
         if (!result.Success || result.Data is null)
         {
@@ -111,5 +125,27 @@ public class StudiosController : GameVaultControllerBase
         }
 
         return HandleFailure(result, RedirectToAction(nameof(Index)));
+    }
+
+    /// <summary>
+    /// Stops non-Admins before an Admin-only form opens.
+    /// Not logged in: go to Login. Logged in as Gamer: 403 banner on the list page.
+    /// The API still enforces the Admin rule on save; this check only gives the banner sooner.
+    /// </summary>
+    private IActionResult? BlockNonAdmin()
+    {
+        if (string.IsNullOrEmpty(HttpContext.Session.GetString(SessionKeys.Token)))
+        {
+            TempData["Error"] = "401 Unauthorized: please log in to continue.";
+            return RedirectToAction("Login", "Account", new { returnUrl = $"{Request.Path}{Request.QueryString}" });
+        }
+
+        if (HttpContext.Session.GetString(SessionKeys.Role) != "Admin")
+        {
+            TempData["Error"] = "403 Forbidden: Admin role required!";
+            return RedirectToAction(nameof(Index));
+        }
+
+        return null;
     }
 }
