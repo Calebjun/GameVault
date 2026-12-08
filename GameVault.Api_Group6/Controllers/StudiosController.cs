@@ -32,7 +32,7 @@ namespace GameVault.Api.Controllers
         [ProducesResponseType(StatusCodes.Status401Unauthorized)]
         public async Task<ActionResult<IEnumerable<GameStudio>>> GetAll()
         {
-            return Ok(await _studios.GetAllAsync());
+            return Ok(await _studios.GetAllStudiosAsync());
         }
 
         /// <summary>Gets one studio including its games.</summary>
@@ -46,7 +46,7 @@ namespace GameVault.Api.Controllers
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         public async Task<ActionResult<StudioDetailDto>> GetById(int id)
         {
-            var studio = await _studios.GetByIdWithDetailsAsync(id);
+            var studio = await _studios.GetStudioByIdAsync(id);
             if (studio == null) return NotFound();
 
             // Map to a DTO because Games is [JsonIgnore] on the entity.
@@ -80,7 +80,7 @@ namespace GameVault.Api.Controllers
         [ProducesResponseType(StatusCodes.Status403Forbidden)]
         public async Task<ActionResult<GameStudio>> Create([FromBody] GameStudio studio)
         {
-            var created = await _studios.AddAsync(studio);
+            var created = await _studios.AddStudioAsync(studio);
             return CreatedAtAction(nameof(GetById), new { id = created.Id }, created);
         }
 
@@ -103,8 +103,8 @@ namespace GameVault.Api.Controllers
         {
             if (id != studio.Id) return BadRequest(new { message = "Id in URL does not match Id in body." });
 
-            var updated = await _studios.UpdateAsync(studio);
-            if (!updated) return NotFound();
+            var updated = await _studios.UpdateStudioAsync(studio);
+            if (updated == null) return NotFound();
 
             return NoContent();
         }
@@ -123,7 +123,7 @@ namespace GameVault.Api.Controllers
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         public async Task<IActionResult> Delete(int id)
         {
-            var deleted = await _studios.DeleteAsync(id);
+            var deleted = await _studios.DeleteStudioAsync(id);
             if (!deleted) return NotFound();
 
             return NoContent();

@@ -1,0 +1,47 @@
+﻿@model List<StudioDto>
+@{
+    ViewData["Title"] = "Game Studios";
+}
+
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+    <h1 class="h3 mb-0">Game Studios</h1>
+    <a asp-action="Create" class="btn btn-success">+ Create Studio <span class="badge bg-light text-dark ms-1">Admin</span></a>
+</div>
+
+@if (Model.Count == 0)
+{
+    <div class="alert alert-info">No studios found.</div>
+}
+else
+{
+    <div class="table-responsive bg-white border rounded shadow-sm">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th>Name</th>
+                    <th>Country</th>
+                    <th>Founded Year</th>
+                    <th class="text-end">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var studio in Model)
+                {
+                    <tr>
+                        <td class="fw-semibold">@studio.Name</td>
+                        <td>@studio.Country</td>
+                        <td>@studio.FoundedYear</td>
+                        <td class="text-end text-nowrap">
+                            <a asp-action="Edit" asp-route-id="@studio.Id" class="btn btn-sm btn-outline-secondary">Edit</a>
+                            <form asp-action="Delete" asp-route-id="@studio.Id" method="post" class="d-inline"
+                                  onsubmit="return confirm('Delete this studio? All of its games and their reviews will also be deleted.');">
+                                <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+    <p class="small text-muted mt-2">Create, Edit and Delete require the Admin role.</p>
+}

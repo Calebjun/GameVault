@@ -1,0 +1,126 @@
+﻿@model GameDetailsViewModel
+@{
+    ViewData["Title"] = Model.Game.Title;
+    var game = Model.Game;
+    var studio = game.GameStudio;
+    var ratingOptions = Enumerable.Range(1, 10)
+        .Select(i => new SelectListItem(i.ToString(), i.ToString()))
+        .ToList();
+}
+
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+    <h1 class="h3 mb-0">@game.Title</h1>
+    <div class="d-flex gap-2">
+        <a asp-action="Index" class="btn btn-outline-secondary btn-sm">Back to Video Games</a>
+        <a asp-action="Edit" asp-route-id="@game.Id" class="btn btn-outline-primary btn-sm">Edit (Admin)</a>
+    </div>
+</div>
+
+<div class="row g-4">
+    <!-- Game details -->
+    <div class="col-lg-5">
+        <div class="card shadow-sm">
+            <div class="card-header fw-semibold">Game Details</div>
+            <div class="card-body">
+                <dl class="row mb-0">
+                    <dt class="col-5">Title</dt>
+                    <dd class="col-7">@game.Title</dd>
+
+                    <dt class="col-5">Genre</dt>
+                    <dd class="col-7"><span class="badge bg-secondary">@game.Genre</span></dd>
+
+                    <dt class="col-5">Studio</dt>
+                    <dd class="col-7">
+                        @(studio?.Name ?? "Unknown")
+                        @if (studio is not null)
+                        {
+                            <div class="small text-muted">@studio.Country, founded @studio.FoundedYear</div>
+                        }
+                    </dd>
+
+                    <dt class="col-5">Release Year</dt>
+                    <dd class="col-7">@game.ReleaseYear</dd>
+
+                    <dt class="col-5">Price</dt>
+                    <dd class="col-7">$@game.Price.ToString("0.00")</dd>
+
+                    <dt class="col-5">Reviews</dt>
+                    <dd class="col-7 mb-0">
+                        @Model.Reviews.Count
+                        @if (Model.AverageRating is double avg)
+                        {
+                            <span class="text-muted">(average @avg.ToString("0.0")/10)</span>
+                        }
+                    </dd>
+                </dl>
+            </div>
+        </div>
+    </div>
+
+    <!-- Reviews and review form -->
+    <div class="col-lg-7">
+        <div class="card shadow-sm mb-4">
+            <div class="card-header fw-semibold">Post a Review</div>
+            <div class="card-body">
+                <form asp-action="AddReview" asp-route-id="@game.Id" method="post">
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-2"></div>
+                    <input type="hidden" asp-for="NewReview.VideoGameId" />
+
+                    <div class="row g-3">
+                        <div class="col-md-8">
+                            <label asp-for="NewReview.ReviewerName" class="form-label"></label>
+                            <input asp-for="NewReview.ReviewerName" class="form-control" />
+                            <span asp-validation-for="NewReview.ReviewerName" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-4">
+                            <label asp-for="NewReview.Rating" class="form-label">Rating (1-10)</label>
+                            <select asp-for="NewReview.Rating" asp-items="ratingOptions" class="form-select">
+                                <option value="0">Choose</option>
+                            </select>
+                            <span asp-validation-for="NewReview.Rating" class="text-danger small"></span>
+                        </div>
+                        <div class="col-12">
+                            <label asp-for="NewReview.Comment" class="form-label"></label>
+                            <textarea asp-for="NewReview.Comment" class="form-control" rows="3" maxlength="500"></textarea>
+                            <span asp-validation-for="NewReview.Comment" class="text-danger small"></span>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary mt-3">Submit Review</button>
+                </form>
+            </div>
+        </div>
+
+        <h2 class="h5">Community Reviews</h2>
+        @if (Model.Reviews.Count == 0)
+        {
+            <div class="alert alert-info">No reviews yet. Be the first to post one.</div>
+        }
+        else
+        {
+            foreach (var review in Model.Reviews)
+            {
+                <div class="card mb-2">
+                    <div class="card-body py-3">
+                        <div class="d-flex justify-content-between align-items-start gap-2">
+                            <div>
+                                <span class="fw-semibold">@review.ReviewerName</span>
+                                <span class="badge bg-warning text-dark ms-1">@review.Rating/10</span>
+                                <div class="small text-muted">@(review.CreatedAt?.ToLocalTime().ToString("yyyy-MM-dd HH:mm"))</div>
+                            </div>
+                            <form asp-action="DeleteReview" asp-route-id="@game.Id" asp-route-reviewId="@review.Id" method="post"
+                                  onsubmit="return confirm('Delete this review?');">
+                                <button type="submit" class="btn btn-sm btn-outline-danger">Delete (Admin)</button>
+                            </form>
+                        </div>
+                        <p class="mb-0 mt-2">@review.Comment</p>
+                    </div>
+                </div>
+            }
+        }
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

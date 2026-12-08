@@ -33,7 +33,7 @@ namespace GameVault.Api.Controllers
         [ProducesResponseType(StatusCodes.Status401Unauthorized)]
         public async Task<ActionResult<IEnumerable<VideoGame>>> GetAll()
         {
-            return Ok(await _games.GetAllAsync());
+            return Ok(await _games.GetAllGamesAsync());
         }
 
         /// <summary>Gets one game with its studio and all reviews.</summary>
@@ -47,7 +47,7 @@ namespace GameVault.Api.Controllers
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         public async Task<ActionResult<GameDetailDto>> GetById(int id)
         {
-            var game = await _games.GetByIdWithDetailsAsync(id);
+            var game = await _games.GetGameByIdAsync(id);
             if (game == null) return NotFound();
 
             // Map to a DTO because Reviews is [JsonIgnore] on the entity.
@@ -82,7 +82,7 @@ namespace GameVault.Api.Controllers
         [ProducesResponseType(StatusCodes.Status401Unauthorized)]
         public async Task<ActionResult<IEnumerable<VideoGame>>> GetByGenre(string genre)
         {
-            return Ok(await _games.GetByGenreAsync(genre));
+            return Ok(await _games.GetGamesByGenreAsync(genre));
         }
 
         /// <summary>Creates a game (Admin only).</summary>
@@ -99,12 +99,12 @@ namespace GameVault.Api.Controllers
         public async Task<ActionResult<VideoGame>> Create([FromBody] VideoGame game)
         {
             // Check the foreign key ourselves so a bad studio id is a clean 400, not a 500.
-            if (!await _studios.ExistsAsync(game.GameStudioId))
+            if (await _studios.GetStudioByIdAsync(game.GameStudioId) == null)
             {
                 return BadRequest(new { message = $"Studio {game.GameStudioId} does not exist." });
             }
 
-            var created = await _games.AddAsync(game);
+            var created = await _games.AddGameAsync(game);
             return CreatedAtAction(nameof(GetById), new { id = created.Id }, created);
         }
 
@@ -127,13 +127,13 @@ namespace GameVault.Api.Controllers
         {
             if (id != game.Id) return BadRequest(new { message = "Id in URL does not match Id in body." });
 
-            if (!await _studios.ExistsAsync(game.GameStudioId))
+            if (await _studios.GetStudioByIdAsync(game.GameStudioId) == null)
             {
                 return BadRequest(new { message = $"Studio {game.GameStudioId} does not exist." });
             }
 
-            var updated = await _games.UpdateAsync(game);
-            if (!updated) return NotFound();
+            var updated = await _games.UpdateGameAsync(game);
+            if (updated == null) return NotFound();
 
             return NoContent();
         }
@@ -152,7 +152,7 @@ namespace GameVault.Api.Controllers
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         public async Task<IActionResult> Delete(int id)
         {
-            var deleted = await _games.DeleteAsync(id);
+            var deleted = await _games.DeleteGameAsync(id);
             if (!deleted) return NotFound();
 
             return NoContent();

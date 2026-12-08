@@ -1,0 +1,23 @@
+﻿@model StudioDto
+@{
+    ViewData["Title"] = "Create Studio";
+}
+
+<div class="card shadow-sm">
+    <div class="card-body p-4">
+        <h1 class="h4 mb-3">Create Game Studio <span class="badge bg-danger fs-6 align-middle">Admin</span></h1>
+
+        <form asp-action="Create" method="post">
+            <partial name="_StudioForm" model="Model" />
+
+            <div class="mt-4 d-flex gap-2">
+                <button type="submit" class="btn btn-success">Create</button>
+                <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
