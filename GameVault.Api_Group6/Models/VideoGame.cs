@@ -33,7 +33,7 @@ public class VideoGame
     [ForeignKey(nameof(GameStudio))]
     public int GameStudioId { get; set; }
 
-    public GameStudio GameStudio { get; set; }
+    public GameStudio? GameStudio { get; set; }
     
     [JsonIgnore]
     public ICollection<GameReview> Reviews { get; set; } = new List<GameReview>();

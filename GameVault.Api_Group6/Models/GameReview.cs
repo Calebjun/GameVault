@@ -31,5 +31,5 @@ public class GameReview
     [ForeignKey(nameof(VideoGame))]
     public int VideoGameId { get; set; }
     
-    public VideoGame VideoGame { get; set; }
+    public VideoGame? VideoGame { get; set; }
 }
