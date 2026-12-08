@@ -2,6 +2,7 @@
 // Purpose: Repository unit tests for GameRepository (requirement 10).
 //          Each test gets its own EF Core InMemory database, filled with the provided
 //          GameDataSeeder data (5 studios, 8 games, 8 reviews). Pattern: Arrange-Act-Assert.
+// Updated Dec 8: uses the repository method names now on main (e.g. GetGameByIdAsync, AddGameAsync, DeleteGameAsync).
 
 using GameVault.Api.Data;
 using GameVault.Api.Models;
@@ -27,7 +28,7 @@ public class GameRepositoryTests
     }
 
     [Fact]
-    public async Task AddAsync_AddsGame_AndGivesItAnId()
+    public async Task AddGameAsync_AddsGame_AndGivesItAnId()
     {
         // Arrange
         await using var context = await CreateSeededContextAsync();
@@ -38,7 +39,7 @@ public class GameRepositoryTests
         };
 
         // Act
-        var created = await repository.AddAsync(newGame);
+        var created = await repository.AddGameAsync(newGame);
 
         // Assert
         Assert.True(created.Id > 0);
@@ -47,14 +48,14 @@ public class GameRepositoryTests
     }
 
     [Fact]
-    public async Task GetByIdWithDetailsAsync_ExistingId_ReturnsGameWithStudioAndReviews()
+    public async Task GetGameByIdAsync_ExistingId_ReturnsGameWithStudioAndReviews()
     {
         // Arrange
         await using var context = await CreateSeededContextAsync();
         var repository = new GameRepository(context);
 
         // Act
-        var game = await repository.GetByIdWithDetailsAsync(3);   // Elden Ring
+        var game = await repository.GetGameByIdAsync(3);   // Elden Ring
 
         // Assert
         Assert.NotNull(game);
@@ -65,28 +66,28 @@ public class GameRepositoryTests
     }
 
     [Fact]
-    public async Task GetByIdWithDetailsAsync_UnknownId_ReturnsNull()
+    public async Task GetGameByIdAsync_UnknownId_ReturnsNull()
     {
         // Arrange
         await using var context = await CreateSeededContextAsync();
         var repository = new GameRepository(context);
 
         // Act
-        var game = await repository.GetByIdWithDetailsAsync(999);
+        var game = await repository.GetGameByIdAsync(999);
 
         // Assert
         Assert.Null(game);
     }
 
     [Fact]
-    public async Task GetByGenreAsync_ReturnsOnlyGamesInThatGenre()
+    public async Task GetGamesByGenreAsync_ReturnsOnlyGamesInThatGenre()
     {
         // Arrange
         await using var context = await CreateSeededContextAsync();
         var repository = new GameRepository(context);
 
         // Act
-        var games = await repository.GetByGenreAsync("Roguelike");
+        var games = await repository.GetGamesByGenreAsync("Roguelike");
 
         // Assert
         var game = Assert.Single(games);
@@ -94,28 +95,28 @@ public class GameRepositoryTests
     }
 
     [Fact]
-    public async Task GetByGenreAsync_UnknownGenre_ReturnsEmptyList()
+    public async Task GetGamesByGenreAsync_UnknownGenre_ReturnsEmptyList()
     {
         // Arrange
         await using var context = await CreateSeededContextAsync();
         var repository = new GameRepository(context);
 
         // Act
-        var games = await repository.GetByGenreAsync("Sports");
+        var games = await repository.GetGamesByGenreAsync("Sports");
 
         // Assert
         Assert.Empty(games);
     }
 
     [Fact]
-    public async Task DeleteAsync_ExistingId_RemovesGame_AndReturnsTrue()
+    public async Task DeleteGameAsync_ExistingId_RemovesGame_AndReturnsTrue()
     {
         // Arrange
         await using var context = await CreateSeededContextAsync();
         var repository = new GameRepository(context);
 
         // Act
-        var deleted = await repository.DeleteAsync(7);   // Hades
+        var deleted = await repository.DeleteGameAsync(7);   // Hades
 
         // Assert
         Assert.True(deleted);
@@ -124,14 +125,14 @@ public class GameRepositoryTests
     }
 
     [Fact]
-    public async Task DeleteAsync_UnknownId_ReturnsFalse()
+    public async Task DeleteGameAsync_UnknownId_ReturnsFalse()
     {
         // Arrange
         await using var context = await CreateSeededContextAsync();
         var repository = new GameRepository(context);
 
         // Act
-        var deleted = await repository.DeleteAsync(999);
+        var deleted = await repository.DeleteGameAsync(999);
 
         // Assert
         Assert.False(deleted);

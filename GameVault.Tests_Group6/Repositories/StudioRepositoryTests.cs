@@ -1,6 +1,7 @@
 // Author: Layan Khalaf
 // Purpose: Repository unit tests for StudioRepository (requirement 10).
 //          EF Core InMemory database seeded with GameDataSeeder. Pattern: Arrange-Act-Assert.
+// Updated Dec 8: uses the repository method names now on main (e.g. GetGameByIdAsync, AddGameAsync, DeleteGameAsync).
 
 using GameVault.Api.Data;
 using GameVault.Api.Models;
@@ -26,7 +27,7 @@ public class StudioRepositoryTests
     }
 
     [Fact]
-    public async Task AddAsync_AddsStudio_AndGivesItAnId()
+    public async Task AddStudioAsync_AddsStudio_AndGivesItAnId()
     {
         // Arrange
         await using var context = await CreateSeededContextAsync();
@@ -34,7 +35,7 @@ public class StudioRepositoryTests
         var studio = new GameStudio { Name = "Team Cherry", Country = "Australia", FoundedYear = 2014 };
 
         // Act
-        var created = await repository.AddAsync(studio);
+        var created = await repository.AddStudioAsync(studio);
 
         // Assert
         Assert.True(created.Id > 0);
@@ -42,14 +43,14 @@ public class StudioRepositoryTests
     }
 
     [Fact]
-    public async Task GetByIdWithDetailsAsync_ExistingId_ReturnsStudioWithItsGames()
+    public async Task GetStudioByIdAsync_ExistingId_ReturnsStudioWithItsGames()
     {
         // Arrange
         await using var context = await CreateSeededContextAsync();
         var repository = new StudioRepository(context);
 
         // Act
-        var studio = await repository.GetByIdWithDetailsAsync(1);   // CD Projekt Red
+        var studio = await repository.GetStudioByIdAsync(1);   // CD Projekt Red
 
         // Assert
         Assert.NotNull(studio);
@@ -58,28 +59,28 @@ public class StudioRepositoryTests
     }
 
     [Fact]
-    public async Task GetByIdWithDetailsAsync_UnknownId_ReturnsNull()
+    public async Task GetStudioByIdAsync_UnknownId_ReturnsNull()
     {
         // Arrange
         await using var context = await CreateSeededContextAsync();
         var repository = new StudioRepository(context);
 
         // Act
-        var studio = await repository.GetByIdWithDetailsAsync(999);
+        var studio = await repository.GetStudioByIdAsync(999);
 
         // Assert
         Assert.Null(studio);
     }
 
     [Fact]
-    public async Task DeleteAsync_ExistingId_RemovesStudio_AndReturnsTrue()
+    public async Task DeleteStudioAsync_ExistingId_RemovesStudio_AndReturnsTrue()
     {
         // Arrange
         await using var context = await CreateSeededContextAsync();
         var repository = new StudioRepository(context);
 
         // Act
-        var deleted = await repository.DeleteAsync(5);   // Nintendo EPD
+        var deleted = await repository.DeleteStudioAsync(5);   // Nintendo EPD
 
         // Assert
         Assert.True(deleted);
@@ -88,14 +89,14 @@ public class StudioRepositoryTests
     }
 
     [Fact]
-    public async Task DeleteAsync_UnknownId_ReturnsFalse()
+    public async Task DeleteStudioAsync_UnknownId_ReturnsFalse()
     {
         // Arrange
         await using var context = await CreateSeededContextAsync();
         var repository = new StudioRepository(context);
 
         // Act
-        var deleted = await repository.DeleteAsync(999);
+        var deleted = await repository.DeleteStudioAsync(999);
 
         // Assert
         Assert.False(deleted);

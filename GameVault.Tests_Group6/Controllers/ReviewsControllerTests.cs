@@ -2,6 +2,7 @@
 // Purpose: Controller unit tests for the API's ReviewsController (requirement 10).
 //          IReviewRepository and IGameRepository are mocked with Moq.
 //          Pattern: Arrange-Act-Assert.
+// Updated Dec 8: uses the repository method names now on main (e.g. GetGameByIdAsync, AddGameAsync, DeleteGameAsync).
 
 using GameVault.Api.Controllers;
 using GameVault.Api.Models;
@@ -31,7 +32,7 @@ public class ReviewsControllerTests
     public async Task GetByGame_Returns200Ok_WithReviews()
     {
         // Arrange
-        _reviews.Setup(r => r.GetByGameIdAsync(7)).ReturnsAsync(new List<GameReview> { SampleReview(), SampleReview() });
+        _reviews.Setup(r => r.GetReviewsByGameAsync(7)).ReturnsAsync(new List<GameReview> { SampleReview(), SampleReview() });
         var controller = CreateController();
 
         // Act
@@ -48,8 +49,8 @@ public class ReviewsControllerTests
     {
         // Arrange
         var review = SampleReview();
-        _games.Setup(r => r.ExistsAsync(7)).ReturnsAsync(true);
-        _reviews.Setup(r => r.AddAsync(review)).ReturnsAsync(() => { review.Id = 9; return review; });
+        _games.Setup(r => r.GetGameByIdAsync(7)).ReturnsAsync(new VideoGame { Id = 7, Title = "Hades", Genre = "Roguelike", ReleaseYear = 2020, Price = 24.99m, GameStudioId = 4 });
+        _reviews.Setup(r => r.AddReviewAsync(review)).ReturnsAsync(() => { review.Id = 9; return review; });
         var controller = CreateController();
 
         // Act
@@ -59,14 +60,14 @@ public class ReviewsControllerTests
         var created = Assert.IsType<CreatedAtActionResult>(result.Result);
         Assert.Equal(nameof(ReviewsController.GetByGame), created.ActionName);
         Assert.Equal(7, created.RouteValues!["gameId"]);
-        _reviews.Verify(r => r.AddAsync(review), Times.Once);
+        _reviews.Verify(r => r.AddReviewAsync(review), Times.Once);
     }
 
     [Fact]
     public async Task Create_UnknownGame_Returns400BadRequest_AndDoesNotSave()
     {
         // Arrange
-        _games.Setup(r => r.ExistsAsync(It.IsAny<int>())).ReturnsAsync(false);
+        _games.Setup(r => r.GetGameByIdAsync(It.IsAny<int>())).ReturnsAsync((VideoGame?)null);
         var controller = CreateController();
 
         // Act
@@ -74,14 +75,14 @@ public class ReviewsControllerTests
 
         // Assert
         Assert.IsType<BadRequestObjectResult>(result.Result);
-        _reviews.Verify(r => r.AddAsync(It.IsAny<GameReview>()), Times.Never);
+        _reviews.Verify(r => r.AddReviewAsync(It.IsAny<GameReview>()), Times.Never);
     }
 
     [Fact]
     public async Task Delete_ExistingReview_Returns204NoContent()
     {
         // Arrange
-        _reviews.Setup(r => r.DeleteAsync(3)).ReturnsAsync(true);
+        _reviews.Setup(r => r.DeleteReviewAsync(3)).ReturnsAsync(true);
         var controller = CreateController();
 
         // Act
@@ -95,7 +96,7 @@ public class ReviewsControllerTests
     public async Task Delete_UnknownReview_Returns404NotFound()
     {
         // Arrange
-        _reviews.Setup(r => r.DeleteAsync(999)).ReturnsAsync(false);
+        _reviews.Setup(r => r.DeleteReviewAsync(999)).ReturnsAsync(false);
         var controller = CreateController();
 
         // Act
